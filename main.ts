@@ -1,8 +1,13 @@
-import { copyFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const source = join(here, "entry.txt");
+if (!existsSync(source)) {
+  throw new Error("entry.txt is missing next to main.ts");
+}
 mkdirSync(outDir, { recursive: true });
-copyFileSync(join(here, "entry.txt"), join(outDir, "entry.txt"));
+copyFileSync(source, join(outDir, "entry.txt"));
+console.log("roast entry copied to", outDir);
